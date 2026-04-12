@@ -14,23 +14,6 @@ Visualizador de modelos tridimensionales en formato OBJ desarrollado en C++ con 
 
 ---
 
-## Requisitos
-
-- CMake 3.24 o superior
-- Compilador C++20 (clang o gcc)
-- OpenGL
-- GLEW
-- GLFW3
-- GLM
-
-En macOS con Homebrew:
-
-```bash
-brew install glfw glew glm
-```
-
----
-
 ## Compilación
 
 ```bash
