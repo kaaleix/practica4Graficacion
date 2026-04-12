@@ -107,3 +107,14 @@ Las clases `Vector3D`, `Matrix3D` y `Matrix4D` son implementaciones dentro del n
 - Proyección en perspectiva
 - Cámara orbital
 - Bounding box automática para centrar cualquier modelo en la escena
+
+## Imágenes
+
+### Modo Superficie
+![Superficie](imagenes/teapotT.png)
+
+### Modo Wireframe
+![Wireframe](imagenes/bunnyA.png)
+
+### Modo Nube de Puntos
+![Puntos](imagenes/carN.png)
