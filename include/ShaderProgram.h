@@ -81,6 +81,8 @@ public:
     void setMat4x4(const std::string& name, const linear::math::Matrix4D& value) const;
 
     void setFloat(const std::string& name, float value) const;
+
+    void setInt(const std::string& name, int value) const;
 };
 
 #endif

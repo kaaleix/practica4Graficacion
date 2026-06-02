@@ -1,91 +1,61 @@
-#ifndef SCENE_H 
+#ifndef SCENE_H
 #define SCENE_H
 
-#include <GL/glew.h>  
-#include <GLFW/glfw3.h> 
-#include "math/Matrix4D.h"
+#include <GL/glew.h>
+#include <GLFW/glfw3.h>
 #include <vector>
 
+#include "math/Matrix4D.h"
 #include "WindowGL.h"
 #include "ShaderProgram.h"
-
 #include "Model.h"
-#include "models/Cubo.h"
 #include "models/ImportedModel.h"
-#include "models/Axes.h"
-
-#include "OrbitCamera.h"
+#include "models/Room.h"
+#include "FPSCamera.h"
 
 /**
  * @class Scene
- * Clase para modelar una escena que contiene una ventana, un shaderprogram y un modelo 
+ * Escena 3D con habitación explorable, 4 modelos texturizados,
+ * iluminación Phong y cámara FPS con restricción de movimiento.
  */
 class Scene
 {
 private:
+    WindowGL*                   m_window;
+    std::vector<ShaderProgram*> m_shaderPrograms;
+    std::vector<ImportedModel*> m_models;
 
-    /**
-     * La ventana donde se crea la escena
-     */
-    WindowGL* m_window; 
-
-    /**
-     * Vector que contiene los shaders para los diferentes modelos
-     */
-    std::vector<ShaderProgram*>  m_shaderPrograms;
-
-    /**
-     * Vector con los diferentes modelos
-     */
-    std::vector<Model*> m_models;
-
-    /**
-     * Matriz de la vista
-     */
     linear::math::Matrix4D m_view;
-
-    /**
-     * Matriz de proyección
-     */
     linear::math::Matrix4D m_projection;
 
-    /**
-     * Inicializacion 
-     */
+    FPSCamera* m_camera;
+    Room*      m_room;
+
+    /** Posición de la luz puntual en el mundo */
+    linear::math::Vector3D m_lightPos;
+
+    /** Delta time para movimiento suave independiente del framerate */
+    float m_lastFrame;
+    float m_deltaTime;
+
     void init();
+    void processInput();
+    void updateDeltaTime();
 
-    /**
-     * Variables para manejar la camara
-     */
-    float m_lastX, m_lastY;
-
-    float m_currentX, m_currentY;
-
-    bool m_cameraMovement;
-
-    OrbitCamera* m_camera;
+    static void mouseMoveCallback(GLFWwindow* window, double xpos, double ypos);
 
 public:
+    Scene() { init(); }
 
-    Scene(){
-        init();
-    }
-
-    ~Scene(){
+    ~Scene() {
+        delete m_room;
         delete m_window;
-        for (ShaderProgram* sh:m_shaderPrograms)
-            delete sh;
+        delete m_camera;
+        for (auto* sh : m_shaderPrograms) delete sh;
+        for (auto* m  : m_models)         delete m;
     }
 
-    /**
-     * Ciclo de renderizado general 
-     */
-    void render(); 
-
-    /**
-     * Función para manejar los clicks
-     */
-    static void mouseCallback(GLFWwindow *window, int button,int action,int mods);
-
+    void render();
 };
+
 #endif

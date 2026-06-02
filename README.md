@@ -1,8 +1,6 @@
-# Proyecto 1
+# Práctica 4
 
-**Graficación por Computadora | Semestre 2026-II**
-
-Facultad de Ciencias, UNAM
+**Graficación por Computadora**
 
 Karla Alejandra Camacho Gutiérrez
 
@@ -10,17 +8,15 @@ Karla Alejandra Camacho Gutiérrez
 
 ## Descripción
 
-Visualizador de modelos tridimensionales en formato OBJ desarrollado en C++ con OpenGL, GLEW y GLFW. Permite visualizar múltiples modelos en tres modos de dibujo distintos y aplicar transformaciones interactivas mediante teclado y mouse.
+Escena 3D interactiva desarrollada en C++ con OpenGL, GLEW y GLFW. Muestra cuatro modelos OBJ dentro de una habitación explorable texturizada. Incluye carga de texturas con SOIL2, iluminación Phong (ambiente + difusa + especular) y cámara en primera persona con restricción de movimiento.
 
 ---
 
 ## Compilación
 
 ```bash
-git clone https://github.com/kaaleix/proyecto1Graficacion.git
-cd proyecto1
 cmake -B build
-cmake --build build 
+cmake --build build
 ```
 
 ---
@@ -28,76 +24,61 @@ cmake --build build
 ## Ejecución
 
 ```bash
-./build/proyecto1 
+./build/proyecto1
 ```
 
 ---
 
-## Uso
+## Controles
 
-### Selección de modelo
-
-| Tecla | Modelo |
-|-------|--------|
-| `1` | Teapot |
-| `2` | Bunny |
-| `3` | Base |
-| `4` | Dragon |
-| `5` | Happy Buddha |
-
-> Al cambiar de modelo se imprime en terminal el número de vértices y caras.
-
-### Modos de visualización
-
-| Tecla | Modo |
-|-------|------|
-| `T` | Superficie — triángulos con color distinto por cara |
-| `A` | Wireframe — aristas del modelo |
-| `P` | Nube de puntos — solo vértices |
-
-### Transformaciones del modelo
-
-| Tecla | Acción |
-|-------|--------|
-| `X` | Rotar en eje X |
-| `Y` | Rotar en eje Y |
-| `Z` | Rotar en eje Z |
-| `E` | Escalar hacia arriba |
-| `W` | Escalar hacia abajo |
-| `→` | Trasladar a la derecha |
-| `←` | Trasladar a la izquierda |
-| `↑` | Trasladar hacia adelante |
-| `↓` | Trasladar hacia atrás |
-
-### Control de cámara
-
-| Acción | Control |
-|--------|---------|
-| Rotar cámara | Click izquierdo + arrastrar |
-| Mover en X | `R` (derecha) / `L` (izquierda) |
-| Mover en Y | `U` (arriba) / `D` (abajo) |
-| Mover en Z | `F` (adelante) / `B` (atrás) |
-| Resetear cámara | `ENTER` |
-| Salir | `ESC` |
+| Tecla / Acción | Resultado |
+|----------------|-----------|
+| `W` | Avanzar |
+| `S` | Retroceder |
+| `A` | Desplazarse a la izquierda |
+| `D` | Desplazarse a la derecha |
+| Mouse | Rotar la dirección de vista |
+| `ESC` | Salir |
 
 ---
-## Implementación matemática
 
-Las clases `Vector3D`, `Matrix3D` y `Matrix4D` son implementaciones dentro del namespace `linear::math`, sin uso de GLM en el proyecto. Incluyen:
+## Implementación
 
-- Operaciones vectoriales: suma, resta, producto punto, producto cruz, normalización, distancia
-- Transformaciones: traslación, escalamiento, rotación por eje arbitrario
-- Proyección en perspectiva
-- Cámara orbital
-- Bounding box automática para centrar cualquier modelo en la escena
+### Habitación explorable (punto extra)
 
-## Imágenes
+La clase `Room` implementa un cubo grande renderizado desde adentro.
 
-### Modo Superficie
-![Superficie](imagenes/teapotT.png)
+| Cara | Textura |
+|------|---------|
+| Piso | Mosaico |
+| Techo | Mármol |
+| Paredes norte/sur | Madera |
+| Paredes este/oeste | Metal |
 
-### Modo Wireframe
-![Wireframe](imagenes/bunnyA.png)
+### Modelos y texturas
 
-### Modo Nube de Puntos
-![Puntos](imagenes/carN.png)
+Cuatro modelos OBJ distintos posicionados en el piso de la habitación, cada uno con textura diffuse cargada con SOIL2:
+
+| Modelo | Textura |
+|--------|---------|
+| Crash Bandicoot | Madera |
+| Cisne | Mármol |
+| Carro | Metal |
+| Foca | Mosaico |
+
+### Iluminación — modelo de Phong
+
+Implementada en `vertex_phong.glsl` y `fragment_phong.glsl`. Una luz puntual en el centro de la habitación con componentes ambiente, difusa y especular.
+
+### Cámara FPS
+
+Implementada en `FPSCamera`. Almacena vectores `front`, `right` y `up` calculados desde ángulos yaw/pitch. La vista se reconstruye cada frame con `lookAt(position, position + front, up)`.
+
+### Math library
+
+Clases `Vector3D`, `Matrix3D` y `Matrix4D` propias en el namespace `linear::math`
+
+---
+
+### Escena final de la practica
+![escena](escenaP4.png)

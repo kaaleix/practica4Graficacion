@@ -101,3 +101,10 @@ void ShaderProgram::setMat4x4(const std::string& name, const linear::math::Matri
 void ShaderProgram::setFloat(const std::string& name, float value) const {
     glUniform1f(glGetUniformLocation(m_id, name.c_str()), value);
 }
+
+/**
+ * Envía un entero al shader
+ */
+void ShaderProgram::setInt(const std::string& name, int value) const {
+    glUniform1i(glGetUniformLocation(m_id, name.c_str()), value);
+}
